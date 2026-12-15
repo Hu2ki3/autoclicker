@@ -55,8 +55,6 @@ python autoclicker.py
   funktionsfaehig unter CachyOS/Wayland mit XWayland. Auf anderen Setups kann
   die Bewegung stillschweigend ausbleiben; die Klicks selbst funktionieren
   weiterhin. Jitter laesst sich mit Wert 0 abschalten.
-- **Jitter-Drift:** Die Bewegung erfolgt relativ ohne Rueckkehr zur
-  Startposition. Ueber viele Klicks wandert der Cursor dadurch langsam weg.
 - Der globale Hotkey-Listener erfasst Tastendruecke systemweit, nicht nur im
   Programmfenster.
 

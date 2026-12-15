@@ -78,19 +78,30 @@ class AutoclickerApp:
         self.max_delay = self.max_delay_var.get()
         self.jitter = self.jitter_var.get()
 
+    @staticmethod
+    def _move_relative(dx, dy):
+        """Bewegt den Zeiger relativ über xdotool (funktioniert sauber auf Multi-Monitor)."""
+        subprocess.run(["xdotool", "mousemove_relative", "--", str(dx), str(dy)],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
     def click_loop(self):
         """Der Klick-Thread mit Pixel-Jitter über xdotool."""
         mouse = Controller()
+        # Aktueller Versatz zum Startpunkt. Nur relative Bewegungen, deshalb
+        # wird nie eine absolute Mausposition gelesen.
+        off_x, off_y = 0, 0
         while self.program_running:
             if self.clicking:
                 jitter = self.jitter
 
-                if jitter > 0:
-                    dx = random.randint(-jitter, jitter)
-                    dy = random.randint(-jitter, jitter)
-                    # xdotool für die Bewegung (funktioniert sauber auf Multi-Monitor)
-                    subprocess.Popen(["xdotool", "mousemove_relative", "--", str(dx), str(dy)],
-                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                # Zufälliges Ziel um den Startpunkt. Würde man relativ zur letzten
+                # Position würfeln, driftet der Zeiger mit der Zeit weg.
+                target_x = random.randint(-jitter, jitter)
+                target_y = random.randint(-jitter, jitter)
+                dx, dy = target_x - off_x, target_y - off_y
+                if dx or dy:
+                    self._move_relative(dx, dy)
+                    off_x, off_y = target_x, target_y
 
 
                 mouse.click(Button.left)
@@ -104,6 +115,10 @@ class AutoclickerApp:
                     min_d = max_d
                 time.sleep(random.uniform(min_d, max_d))
             else:
+                # Beim Stoppen zurück zum Startpunkt.
+                if off_x or off_y:
+                    self._move_relative(-off_x, -off_y)
+                    off_x, off_y = 0, 0
                 time.sleep(0.05)
 
     def _update_counter(self):
