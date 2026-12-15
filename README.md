@@ -1,6 +1,6 @@
 # Autoclicker
 
-Ein einfacher Autoclicker fuer Linux mit Tkinter-GUI, Hotkey-Steuerung und
+Ein einfacher Autoclicker für Linux mit Tkinter-GUI, Hotkey-Steuerung und
 randomisierten Klickintervallen.
 
 Gedacht zur Automatisierung eigener, wiederkehrender Arbeitsschritte.
