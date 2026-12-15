@@ -32,21 +32,30 @@ Gedacht zur Automatisierung eigener, wiederkehrender Arbeitsschritte.
 
 ```
 sudo pacman -S python xdotool tk
-pip install -r requirements.txt
+python -m venv venv
+venv/bin/pip install -r requirements.txt
 ```
 
 ### Installation (Debian / Ubuntu)
 
 ```
-sudo apt install python3 python3-tk xdotool
-pip install -r requirements.txt
+sudo apt install python3 python3-tk python3-venv xdotool
+python3 -m venv venv
+venv/bin/pip install -r requirements.txt
 ```
+
+Die virtuelle Umgebung (`venv`) ist nötig, weil viele Distributionen
+`pip install` ausserhalb einer venv blockieren
+(Fehler `externally-managed-environment`).
 
 ## Start
 
 ```
-python autoclicker.py
+venv/bin/python autoclicker.py
 ```
+
+Ein einfaches `python autoclicker.py` findet `pynput` nicht, weil es das
+System-Python statt der venv nutzt.
 
 ## Hinweise und bekannte Einschränkungen
 
